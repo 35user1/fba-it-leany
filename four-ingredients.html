@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>材料4つ以内レシピ | Leany</title>
+  <link rel="icon" href="images/キャラデザ（ファビコン用）.png">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/diet.js" defer></script>
+<script src="js/script.js" defer></script>
+<script src="js/search.js" defer></script>
+<script src="js/search-all.js" defer></script>
+<link rel="stylesheet" href="css/auth-status.css">
+<link rel="stylesheet" href="css/category.css">
+</head>
+
+<body>
+
+  
+
+    <div id="home-screen">
+  <!-- 共通ヘッダー -->
+  <header class="site-header">
+    <div class="header-inner">
+
+      <a href="index.html" class="brand">Leany</a>
+
+       <nav aria-label="メインナビゲーション" class="site-nav">
+          <ul class="nav-list nav-list--primary">
+           <li><a href="index.html">Home</a></li>
+           <li><a href="diagnosis.html">今日のごはん診断</a></li>
+           <li><a href="vegetable.html">野菜の見分け方</a></li>
+         </ul>
+
+         <ul class="nav-list nav-list--recipes">
+           <li><a href="only-recipe.html">〇〇だけレシピ</a></li>
+           <li><a href="diet.html">ダイエットレシピ</a></li>
+           <li><a href="four-ingredients.html"  aria-current="page">材料４つ以内レシピ</a></li>
+           <li><a href="range-recipe.html">レンジでレシピ</a></li>
+         </ul>
+       </nav>
+
+      <div class="header-tools">
+        <div class="search-box">
+          <input type="text" id="search-input" placeholder="Search">
+          <button type="button" id="search-btn" aria-label="検索">
+            <svg xmlns="http://www.w3.org/2000/svg"
+                 width="16" height="30"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.3"
+                 stroke-linecap="round"
+                 stroke-linejoin="round">
+              <circle cx="10" cy="10" r="7"></circle>
+              <line x1="22" y1="22" x2="15" y2="15"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div id="auth-status"
+             class="auth-status"
+             data-auth-url="auth.html">
+          <a href="auth.html" class="auth-status-link">ログイン</a>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <div id="search-results" class="global-search-results"></div>
+
+
+    <!-- メインコンテンツ -->
+    <main id="menu-top">
+
+      <!-- レシピ -->
+      <section class="section recipes" id="recipes">
+
+        <h2>材料4つ以内レシピ一覧</h2>
+
+        <!-- カテゴリーフィルター -->
+        <div class="filters">
+
+          <button class="filter active" data-filter="all" type="button">
+            すべて
+          </button>
+
+          <button class="filter" data-filter="ごはん" type="button">
+            ごはん
+          </button>
+
+          <button class="filter" data-filter="おかず" type="button">
+            おかず
+          </button>
+
+          <button class="filter" data-filter="麺" type="button">
+            麺
+          </button>
+
+          <button class="filter" data-filter="汁物" type="button">
+            汁物
+          </button>
+
+          <button class="filter" data-filter="パン" type="button">
+            パン
+          </button>
+
+        </div>
+
+        <!-- レシピ一覧 -->
+        <div class="cat-grid">
+
+          <a href="recipe/ハムチーズトースト.html" class="cat-card recipe-link" data-category="パン">
+            <div class="cat-card-img">
+              <img src="images/ham-cheese-toast.png" alt="ハムチーズトースト" loading="lazy">
+              <span class="cat-badge category">パン</span>
+            </div>
+            <div class="cat-card-body">
+              <h3 class="cat-card-title">ハムチーズトースト</h3>
+              <p class="cat-card-meta meta">食材4つ・5分</p>
+              <p class="cat-card-desc ingredients">食パン・ハム・チーズ・マヨネーズ</p>
+              <span class="cat-pill">レシピを見る</span>
+            </div>
+          </a>
+
+          <a href="recipe/卵焼きうどん.html" class="cat-card recipe-link" data-category="麺">
+            <div class="cat-card-img">
+              <img src="images/tamago-yaki-udon.png" alt="卵焼きうどん" loading="lazy">
+              <span class="cat-badge category">麺</span>
+            </div>
+            <div class="cat-card-body">
+              <h3 class="cat-card-title">卵焼きうどん</h3>
+              <p class="cat-card-meta meta">食材4つ・10分</p>
+              <p class="cat-card-desc ingredients">冷凍うどん・卵・ねぎ・マヨネーズ</p>
+              <span class="cat-pill">レシピを見る</span>
+            </div>
+          </a>
+
+          <a href="recipe/卵わかめスープ.html" class="cat-card recipe-link" data-category="汁物">
+            <div class="cat-card-img">
+              <img src="images/egg-wakame-soup.png" alt="卵わかめスープ" loading="lazy">
+              <span class="cat-badge category">汁物</span>
+            </div>
+            <div class="cat-card-body">
+              <h3 class="cat-card-title">卵わかめスープ</h3>
+              <p class="cat-card-meta meta">食材4つ・5分</p>
+              <p class="cat-card-desc ingredients">卵・乾燥わかめ・ねぎ・ごま</p>
+              <span class="cat-pill">レシピを見る</span>
+            </div>
+          </a>
+
+          <a href="recipe/卵そぼろ丼.html" class="cat-card recipe-link" data-category="ごはん">
+            <div class="cat-card-img">
+              <img src="images/卵そぼろ丼.jpg" alt="卵そぼろ丼" loading="lazy">
+              <span class="cat-badge category">ごはん</span>
+            </div>
+            <div class="cat-card-body">
+              <h3 class="cat-card-title">卵そぼろ丼</h3>
+              <p class="cat-card-meta meta">食材4つ・10分</p>
+              <p class="cat-card-desc ingredients">ごはん・卵・ひき肉・ねぎ</p>
+              <span class="cat-pill">レシピを見る</span>
+            </div>
+          </a>
+
+          <a href="recipe/豚もやしポン酢.html" class="cat-card recipe-link" data-category="おかず">
+            <div class="cat-card-img">
+              <img src="images/豚もやしポン酢.jpg" alt="豚もやしポン酢" loading="lazy">
+              <span class="cat-badge category">おかず</span>
+            </div>
+            <div class="cat-card-body">
+              <h3 class="cat-card-title">豚もやしポン酢</h3>
+              <p class="cat-card-meta meta">食材4つ・5分</p>
+              <p class="cat-card-desc ingredients">豚こま肉・もやし・ねぎ・ごま</p>
+              <span class="cat-pill">レシピを見る</span>
+            </div>
+          </a>
+
+          <a href="recipe/豚キムチ丼.html" class="cat-card recipe-link" data-category="ごはん">
+            <div class="cat-card-img">
+              <img src="images/豚キムチ丼.jpg" alt="豚キムチ丼" loading="lazy">
+              <span class="cat-badge category">ごはん</span>
+            </div>
+            <div class="cat-card-body">
+              <h3 class="cat-card-title">豚キムチ丼</h3>
+              <p class="cat-card-meta meta">食材4つ・10分</p>
+              <p class="cat-card-desc ingredients">豚こま肉・ごはん・キムチ・ねぎ</p>
+              <span class="cat-pill">レシピを見る</span>
+            </div>
+          </a>
+
+          <a href="recipe/ツナ卵丼.html" class="cat-card recipe-link" data-category="ごはん">
+            <div class="cat-card-img">
+              <img src="images/ツナ卵丼.jpg" alt="ツナ卵丼" loading="lazy">
+              <span class="cat-badge category">ごはん</span>
+            </div>
+            <div class="cat-card-body">
+              <h3 class="cat-card-title">ツナ卵丼</h3>
+              <p class="cat-card-meta meta">食材4つ・5分</p>
+              <p class="cat-card-desc ingredients">ツナ缶・ごはん・卵・ねぎ</p>
+              <span class="cat-pill">レシピを見る</span>
+            </div>
+          </a>
+
+          <a href="recipe/ツナマヨトースト.html" class="cat-card recipe-link" data-category="パン">
+            <div class="cat-card-img">
+              <img src="images/ツナマヨトースト.jpg" alt="ツナマヨトースト" loading="lazy">
+              <span class="cat-badge category">パン</span>
+            </div>
+            <div class="cat-card-body">
+              <h3 class="cat-card-title">ツナマヨトースト</h3>
+              <p class="cat-card-meta meta">食材4つ・5分</p>
+              <p class="cat-card-desc ingredients">ツナ缶・食パン・チーズ・マヨネーズ</p>
+              <span class="cat-pill">レシピを見る</span>
+            </div>
+          </a>
+
+          <a href="recipe/ツナパスタ.html" class="cat-card recipe-link" data-category="麺">
+            <div class="cat-card-img">
+              <img src="images/ツナパスタ.jpg" alt="ツナパスタ" loading="lazy">
+              <span class="cat-badge category">麺</span>
+            </div>
+            <div class="cat-card-body">
+              <h3 class="cat-card-title">ツナパスタ</h3>
+              <p class="cat-card-meta meta">食材4つ・10分</p>
+              <p class="cat-card-desc ingredients">ツナ缶・パスタ・バター・ねぎ</p>
+              <span class="cat-pill">レシピを見る</span>
+            </div>
+          </a>
+
+          <a href="recipe/チーズ焼きうどん.html" class="cat-card recipe-link" data-category="麺">
+            <div class="cat-card-img">
+              <img src="images/チーズ焼きうどん.jpg" alt="チーズ焼きうどん" loading="lazy">
+              <span class="cat-badge category">麺</span>
+            </div>
+            <div class="cat-card-body">
+              <h3 class="cat-card-title">チーズ焼きうどん</h3>
+              <p class="cat-card-meta meta">食材4つ・5分</p>
+              <p class="cat-card-desc ingredients">冷凍うどん・豚こま肉・チーズ・ねぎ</p>
+              <span class="cat-pill">レシピを見る</span>
+            </div>
+          </a>
+
+          <a href="recipe/じゃがチーズ.html" class="cat-card recipe-link" data-category="おかず">
+            <div class="cat-card-img">
+              <img src="images/じゃがチーズ.jpg" alt="じゃがチーズ" loading="lazy">
+              <span class="cat-badge category">おかず</span>
+            </div>
+            <div class="cat-card-body">
+              <h3 class="cat-card-title">じゃがチーズ</h3>
+              <p class="cat-card-meta meta">食材4つ・5分</p>
+              <p class="cat-card-desc ingredients">じゃがいも・チーズ・ベーコン・ねぎ</p>
+              <span class="cat-pill">レシピを見る</span>
+            </div>
+          </a>
+
+          <a href="recipe/コーン卵スープ.html" class="cat-card recipe-link" data-category="汁物">
+            <div class="cat-card-img">
+              <img src="images/コーン卵スープ.jpg" alt="コーン卵スープ" loading="lazy">
+              <span class="cat-badge category">汁物</span>
+            </div>
+            <div class="cat-card-body">
+              <h3 class="cat-card-title">コーン卵スープ</h3>
+              <p class="cat-card-meta meta">食材4つ・5分</p>
+              <p class="cat-card-desc ingredients">コーン・卵・ねぎ・牛乳</p>
+              <span class="cat-pill">レシピを見る</span>
+            </div>
+          </a>
+
+          <a href="recipe/もやしナムル.html" class="cat-card recipe-link" data-category="おかず">
+            <div class="cat-card-img">
+              <img src="images/もやしナムル.jpg" alt="もやしナムル" loading="lazy">
+              <span class="cat-badge category">おかず</span>
+            </div>
+            <div class="cat-card-body">
+              <h3 class="cat-card-title">もやしナムル</h3>
+              <p class="cat-card-meta meta">食材2つ・5分</p>
+              <p class="cat-card-desc ingredients">もやし・ごま油</p>
+              <span class="cat-pill">レシピを見る</span>
+            </div>
+          </a>
+
+          <a href="recipe/親子丼.html" class="cat-card recipe-link" data-category="ごはん">
+            <div class="cat-card-img">
+              <img src="images/親子丼.jpg" alt="親子丼" loading="lazy">
+              <span class="cat-badge category">ごはん</span>
+            </div>
+            <div class="cat-card-body">
+              <h3 class="cat-card-title">親子丼</h3>
+              <p class="cat-card-meta meta">食材3つ・10分</p>
+              <p class="cat-card-desc ingredients">鶏もも肉・玉ねぎ・卵</p>
+              <span class="cat-pill">レシピを見る</span>
+            </div>
+          </a>
+
+          <a href="recipe/バター醤油チャーハン.html" class="cat-card recipe-link" data-category="ごはん">
+            <div class="cat-card-img">
+              <img src="images/butter-soy-sauce-fried-rice.png" alt="バター醤油チャーハン" loading="lazy">
+              <span class="cat-badge category">ごはん</span>
+            </div>
+            <div class="cat-card-body">
+              <h3 class="cat-card-title">バター醤油チャーハン</h3>
+              <p class="cat-card-meta meta">食材3つ・10分</p>
+              <p class="cat-card-desc ingredients">ベーコン・ねぎ・卵</p>
+              <span class="cat-pill">レシピを見る</span>
+            </div>
+          </a>
+
+          <a href="recipe/アボカド納豆しらす丼.html" class="cat-card recipe-link" data-category="ごはん">
+            <div class="cat-card-img">
+              <img src="images/avocadon.png" alt="アボカド納豆しらす丼" loading="lazy">
+              <span class="cat-badge category">ごはん</span>
+            </div>
+            <div class="cat-card-body">
+              <h3 class="cat-card-title">アボカド納豆しらす丼</h3>
+              <p class="cat-card-meta meta">食材4つ・5分</p>
+              <p class="cat-card-desc ingredients">アボカド・納豆・しらす・ごはん</p>
+              <span class="cat-pill">レシピを見る</span>
+            </div>
+          </a>
+
+          <a href="recipe/トマツナのリゾット風.html" class="cat-card recipe-link" data-category="ごはん">
+            <div class="cat-card-img">
+              <img src="images/トマツナのリゾット風.jpg" alt="トマツナのリゾット風" loading="lazy">
+              <span class="cat-badge category">ごはん</span>
+            </div>
+            <div class="cat-card-body">
+              <h3 class="cat-card-title">トマツナのリゾット風</h3>
+              <p class="cat-card-meta meta">食材4つ・10分</p>
+              <p class="cat-card-desc ingredients">ツナ缶・トマト缶・玉ねぎ・ピザ用チーズ</p>
+              <span class="cat-pill">レシピを見る</span>
+            </div>
+          </a>
+
+        </div>
+
+      </section>
+
+    </main>
+
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase-client.js"></script>
+<script src="js/auth-status.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>〇〇だけレシピ | Leany</title>
+  <link rel="icon" href="images/キャラデザ（ファビコン用）.png">
+  <link rel="stylesheet" href="css/only.css">
+  <link rel="stylesheet" href="css/auth-status.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/diet.js" defer></script>
+<script src="js/cards.js" defer></script>
+<script src="js/only.js" defer></script>
+  <script src="js/script.js" defer></script>
+  <script src="js/search-all.js" defer></script>
+<link rel="stylesheet" href="css/category.css">
+</head>
+
+<body>
+
+  <!-- ヘッダー -->
+    <div id="home-screen">
+  <!-- 共通ヘッダー -->
+  <header class="site-header">
+    <div class="header-inner">
+
+      <a href="index.html" class="brand">Leany</a>
+
+       <nav aria-label="メインナビゲーション" class="site-nav">
+          <ul class="nav-list nav-list--primary">
+           <li><a href="index.html">Home</a></li>
+           <li><a href="diagnosis.html">今日のごはん診断</a></li>
+           <li><a href="vegetable.html">野菜の見分け方</a></li>
+         </ul>
+
+         <ul class="nav-list nav-list--recipes">
+           <li><a href="only-recipe.html" aria-current="page">〇〇だけレシピ</a></li>
+           <li><a href="diet.html">ダイエットレシピ</a></li>
+           <li><a href="four-ingredients.html">材料４つ以内レシピ</a></li>
+           <li><a href="range-recipe.html">レンジでレシピ</a></li>
+         </ul>
+       </nav>
+
+      <div class="header-tools">
+        <div class="search-box">
+          <input type="text" id="search-input" placeholder="Search">
+          <button type="button" id="search-btn" aria-label="検索">
+            <svg xmlns="http://www.w3.org/2000/svg"
+                 width="16" height="30"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.3"
+                 stroke-linecap="round"
+                 stroke-linejoin="round">
+              <circle cx="10" cy="10" r="7"></circle>
+              <line x1="22" y1="22" x2="15" y2="15"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div id="auth-status"
+             class="auth-status"
+             data-auth-url="auth.html">
+          <a href="auth.html" class="auth-status-link">ログイン</a>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <div id="search-results" class="global-search-results"></div>
+
+
+
+<div id="menu-overlay" class="menu-overlay"></div>
+<main class="only-main">
+<!--<section class="page-intro">-->
+<h2>〇〇だけレシピ一覧</h2>
+</section>
+
+<!-- 料理一覧が表示されるセクション -->
+<section class="dish-section" id="dish-section">
+
+  <!-- カテゴリーフィルター（材料4つ以内レシピと同じクラス構成） -->
+  <div class="filters">
+    <button class="filter active" data-filter="all" type="button">
+      すべて
+    </button>
+    <button class="filter" data-filter="seasoned" type="button">
+      味付き商品
+    </button>
+    <button class="filter" data-filter="canned" type="button">
+      缶詰
+    </button>
+    <button class="filter" data-filter="frozen" type="button">
+      コンビニ冷凍食品
+    </button>
+    <button class="filter" data-filter="vegetables" type="button">
+      カット野菜
+    </button>
+  </div>
+
+  <div id="dish-list" class="cat-grid"></div>
+</section>
+
+  <div id="dish-list" class="dish-list"></div>
+</section>
+<!-- 料理名を押すとレシピが表示される -->
+<section class="recipe-detail" id="recipe-detail" hidden>
+<p class="detail-label">RECIPE</p>
+<img 
+     id="recipe-image"
+     class="recipe-image"
+     src="images/butakyabe.jpg"
+     alt="豚キャベツ"
+>
+<h2 id="recipe-title"></h2>
+<p id="recipe-description"></p>
+<div class="detail-box">
+<h3>🥣 材料</h3>
+<ul id="ingredient-list"></ul>
+</div>
+<div class="detail-box">
+<h3>👩‍🍳 作り方</h3>
+<ol id="step-list"></ol>
+</div>
+<button id="back-to-dishes" class="back-button">
+           ← 料理一覧に戻る
+</button>
+</section>
+<button id="back-to-categories" class="back-button" hidden>
+       ← カテゴリーに戻る
+</button>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase-client.js"></script>
+<script src="js/auth-status.js"></script>
+
+</body>
+</html>
