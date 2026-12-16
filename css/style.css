@@ -1,0 +1,1657 @@
+/* 共通設定 */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Yu Mincho', 'Hiragino Mincho ProN', 'Noto Serif JP', serif;
+}
+:root {
+    --mintgreen:#a8e6cf;
+    --white:#fff;
+    --brawn:#333;
+    --brown:#333;
+    --green:#294b2b;
+    --winered:#5d2533;
+    --wine:#5d2533;
+    --cream:#fbfaf4;
+    --sage: #a9bd8a;
+    --line: #d8dfca;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  background: var(--cream);
+  color: var(--green);
+}
+
+/*  仮  
+.vegetable-page {
+  background: var(--veg-cream);
+  color: var(--veg-green);
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", serif;
+}
+  */
+
+img {
+  max-width: 100%;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ローディング画面 */
+.loading-screen {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #a8e6cf;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  transition: opacity 0.5s ease;
+}
+
+.loading-content {
+  text-align: center;
+  padding: 20px;
+}
+
+.lion-avatar-wrapper {
+  width: 160px;
+  height: 160px;
+  flex-shrink: 0;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  background-color: #5d2533;
+  padding: 8px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  animation: float 2s ease-in-out infinite alternate;
+  overflow: hidden;
+}
+
+.lion-avatar-wrapper img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+@keyframes float {
+  from { transform: translateY(0); }
+  to { transform: translateY(-10px); }
+}
+
+.typing-container {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #2d5a43;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 30px;
+}
+
+.cursor {
+  animation: blink 0.8s infinite;
+  color: #2d5a43;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* ヘッダー・ナビゲーション */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 150;
+  background-color: rgba(255, 255, 250, 0.97);
+  border-bottom: 1px solid #e8e8df;
+}
+
+.header-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 12px 32px 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+    /* ナビゲーションを下段に横一列で整頓 */
+.header-inner nav {
+  width: 100%;
+  order: 3; /* 検索・ログインより下に配置 */
+  border-top: 1px solid #eef0e6;
+  padding: 8px 0;
+}
+
+.brand {
+  color: var(--green);
+  font: 500 30px/1 Georgia, serif;
+  letter-spacing: .02em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.site-nav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px; /* 上段（基本・診断・野菜）と下段（レシピ4つ）の間隔 */
+}
+
+.nav-list {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-list a {
+  color: #344334;
+  font: 500 13px/1.6 "Yu Gothic", "Meiryo", sans-serif;
+  text-decoration: none;
+  white-space: nowrap; /* 文字の途中改行を防止 */
+  transition: color .2s ease;
+}
+
+.nav-list a:hover,
+.nav-list a[aria-current="page"] { 
+  color: #78934f;
+  font-weight: bold; 
+  }
+
+  /* 右上の検索 */
+.header-tools {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-left: auto; /* 右端に固定 */
+}
+
+
+.header-tools .search-box {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* 検索バーの入力欄*/
+.header-tools #search-input {
+  width: 180px;
+  padding: 7px 34px 7px 14px; /* 文字が🔍に重ならないように */
+  border: 1px solid #cfd6c4;
+  border-radius: 20px;
+  background: #fff;
+  outline: none;
+  font-size: 0.9rem;
+}
+
+.header-tools #search-input:focus {
+  border-color: var(--green);
+}
+
+/* 🔍ボタン */
+.header-tools #search-btn {
+  position: absolute;
+  right: 8px; 
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  top: 3.5px;
+}
+/*ログインボタンの文字色*/
+.header-tools .auth-status-link {
+  color:#fff;
+  font-size: 12px;
+  text-decoration: none;
+  white-space: nowrap;
+  font-family: "Yu Gothic";
+  font-weight: 500;
+}
+
+/* 検索結果エリア */
+.global-search-results {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+
+
+/* アプリヘッダー */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 130;
+  width: 100%;
+  min-height: 60px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background-color: #fff7d2;
+  border-bottom: 1px solid #eee8dc;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.header-title {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+  font-size: 1.15rem;
+  font-weight: bold;
+  color: #2d5a43;
+  line-height: 1.4;
+}
+
+
+/* 自分用*/
+
+.main-content {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.recipe-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+
+.recipe-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+}
+
+.card-content {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.card-content h3 {
+  font-size: 0.95rem;
+  margin-bottom: 6px;
+  color: #333;
+  line-height: 1.4;
+}
+
+
+.view-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;      /* 文字の長さにぴったりの幅にする（無駄な横余白を防ぐ） */
+  max-width: 100%;         /* 親枠（ワインレッドの領域）からはみ出さないように制限 */
+  padding: 10px 20px;
+  background-color: var(--sage);
+  color: #2d5a43;
+  border: none;
+  border-radius: 999px;    /* 改行して2行になっても綺麗な丸みを保つ */
+  font-weight: 500;
+  font-size: clamp(0.75rem, 1.8vw, 0.85rem); /* 画面幅に合わせて文字サイズを自動調整 */
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none;   /* リンクの下線を消す */
+  white-space: normal;     /* 狭い画面では自動で折り返してはみ出しを防ぐ */
+  cursor: pointer;
+  transition: transform 0.2s, background-color 0.2s;
+}
+
+.view-btn:hover {
+  background-color: #7c8b66;
+  color: var(--cream);
+  transform: scale(1.03);
+}
+
+
+/* おすすめレシピのスライダー */
+
+.carousel-containar {
+  position: relative;
+  width: 100%;
+  max-width: 1100px;
+  margin: 20px auto 30px;
+  padding: 0;
+}
+
+.slider-wrapper {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 16px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+  background-color: #5d2533;
+}
+
+.slide-card {
+  display: none;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  align-items: stretch;
+  color: #fff;
+  width: 100%;
+  min-height: 420px;
+}
+
+.slide-card.active {
+  display: grid;
+  animation: fadeIn 0.4s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.slide-image {
+  width: 100%;
+  height: 420px;
+  min-height: 420px;
+  overflow: hidden;
+  background-color: #5d2533;
+}
+
+.slide-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.slide-info {
+  min-width: 0;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background-color: #5d2533;
+}
+.slide-info,
+.slide-info h2,
+.slide-info p,
+.slide-info a {
+  font-family: "Yu Gothic", "Meiryo", sans-serif;
+  font-weight: 500;
+}
+.slide-info h2{
+  font-weight: 600;
+}
+
+
+.slide-info h2 {
+  font-size: 1.6rem;
+  margin-bottom: 8px;
+  color: #fff;
+  line-height: 1.5;
+}
+
+.slide-sub {
+  font-size: 0.95rem;
+  color: #fff7d2;
+  margin-bottom: 10px;
+}
+
+.slide-desc {
+  font-size: 0.95rem;
+  color: #eee;
+  margin-bottom: 20px;
+}
+
+.slider-arrow {
+  display: none;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  background-color: rgba(255, 255, 255, 0.9);
+  border: none;
+  border-radius: 50%;
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #333;
+  cursor: pointer;
+  z-index: 10;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.slider-arrow.prev { left: 15px; }
+
+.slider-arrow.next { right: 15px; }
+
+.dots-container {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  background-color: #ccc;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.3s;
+}
+
+.dot.active {
+  background-color: #7a4a32;
+  transform: scale(1.2);
+}
+
+/*--recipe--*/
+
+.menu{
+   font-size:26px;
+   color:var(--winered);
+   border:0;
+   background:transparent;
+   cursor:pointer;
+   display:none
+}
+.menu-hero{
+   text-align:center;
+   min-height:540px;
+   padding:20px 20px 34px;
+   position:relative
+}
+
+
+h1{
+   font-size:clamp(34px,5.2vw,62px);
+   line-height:1.35;
+   margin:12px 0 4px
+}
+h2{font-size:clamp(27px,3.5vw,39px);
+   text-align:center;
+   margin:0 0 28px;
+   color: var(--winered);
+}
+.tagline{
+   font-family:'Noto Serif JP',serif;
+   font-size:18px;
+   letter-spacing:.12em;
+   margin:0
+}
+.hero-photo{
+   width:900px;
+   height:auto;
+   object-fit:cover;
+   object-position:center;
+   border-radius:0;
+   display:block;
+   margin:18px auto 8px;
+}
+.hero-note{
+   background:var(--winered);
+   color:var(--white);
+   max-width:490px;
+   margin:0 auto;
+   padding:15px 20px;
+   border-radius:13px;
+   font-weight:700;
+   font-size:14px
+}
+.leaf{
+   position:absolute;
+   font-size:clamp(70px,12vw,155px);
+   color:var(--mintgreen);
+   opacity:.9;
+   pointer-events:none;
+   line-height:1;
+   transform:rotate(-30deg)
+}
+.leaf.left{
+   top:225px;
+   left:-30px
+}
+.leaf.right{
+   top:60px;
+   right:-10px;
+   transform:rotate(35deg)
+}
+.section{
+   position:relative;padding:54px 22px
+}
+
+
+.benefit{
+   width:215px;
+   height:215px;
+   border:2px solid var(--winered);
+   border-radius:50%;
+   display:flex;
+   flex-direction:column;
+   align-items:center;
+   justify-content:center;
+   text-align:center;
+   position:relative;
+   padding:15px
+}
+.benefit small{
+  color: var(--winered);
+}
+
+
+.benefit strong{
+   font-family:'Noto Serif JP',serif;
+   font-size:19px;margin:8px 0 2px;
+   color:var(--winered)
+}
+.benefit small{
+   font-size:12px
+}
+.recipes{
+   max-width:1130px;
+   margin:auto
+}
+.filters{
+   display:flex;
+   justify-content:center;
+   flex-wrap:wrap;
+   gap:12px;
+   margin-bottom:35px
+}
+.filter{
+   border:1.5px solid var(--mintgreen);
+   border-radius:30px;
+   background:transparent;
+   color:var(--green);
+   min-width:110px;
+   padding:8px 18px;
+   font-size:14px;
+   cursor:pointer
+}
+.filter.active,.filter:hover{
+   background:var(--winered);
+   border-color:var(--winered);
+   color:var(--white);
+}
+/* カテゴリーで非表示にした料理のスペースをなくす */
+.recipe-card[hidden] {
+    display: none !important;
+}
+.recipe-link[hidden] {
+    display: none !important;
+}
+/* 表示中のレシピを左上から詰めて整列 */
+
+.recipe-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+.recipe-link .recipe-card {
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+.recipe-link:hover .recipe-card {
+    transform: translateY(-5px);
+}
+
+
+.recipe-card img{
+   width:100%;
+   aspect-ratio:1.48;
+   object-fit:cover;
+   border-radius:7px;
+   display:block;
+   background:var(--cream);
+}
+.category{
+   position:absolute;
+   top:0;
+   left:0;
+   border-radius:20px;
+   background:var(--mintgreen);
+   color:var(--white);
+   font-size:12px;
+   padding:3px 13px
+}
+.recipe-card h3{
+   font-size:17px;
+   margin:7px 0 1px
+}
+.meta{
+   color:var(--green);
+   font-size:13px;
+   margin:0
+}
+.ingredients{
+   font-size:12px;
+   margin:2px 0
+}
+.recipe-card[hidden]{
+      display:none
+}
+
+.closing h2{
+   font-size:23px;
+   margin:0
+}
+.closing p{
+   margin:2px;
+   font-size:13px
+}
+.closing span{
+   font-size:32px;
+   color:var(--green);
+}
+
+
+/* レシピ詳細 */
+.menu-img {
+width: 85%;
+max-width: 650px;
+height: 300px;
+margin: 40px auto 20px;
+border-radius: 20px;
+background: var(--cream);
+overflow: hidden;
+}
+
+.menu-img img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+}
+
+.recipe-meta {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin: 15px auto;
+}
+
+.recipe-meta span {
+    background: var(--winered);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: bold;
+    text-align: center;
+}
+.menu-title {
+text-align: center;
+font-size: clamp(26px, 4vw, 36px);
+font-weight: bold;
+color: var(--winered);
+margin: 20px 0 35px;
+}
+ 
+.mat,
+.recipe {
+display: block;
+width: 85%;
+max-width: 650px;
+margin: 25px auto;
+padding: 30px;
+border-radius: 18px;
+font-size: 16px;
+line-height: 2;
+text-decoration: none;
+}
+ 
+.mat {
+background: #e7eee5;
+color: var(--green);
+}
+ 
+.recipe {
+background: #fffdf8;
+border: 1px solid var(--winered);
+color: var(--winered);
+}
+ 
+.mat h2,
+.recipe h2 {
+font-size: 24px;
+margin-bottom: 16px;
+}
+.mat h2 small {
+font-size: 14px;
+font-weight: normal;
+}
+ 
+.ingredient-row {
+display: flex;
+justify-content: space-between;
+gap: 16px;
+border-bottom: 1px dashed #a7bcae;
+padding: 4px 0;
+}
+ 
+.ingredient-row span:last-child {
+white-space: nowrap;
+}
+ 
+.step {
+margin: 12px 0;
+line-height: 1.8;
+}
+ 
+
+/* レビュー */
+.review-section {
+width: 85%;
+max-width: 650px;
+margin: 60px auto;
+color: var(--winered);
+}
+ 
+.review-section h2 {
+text-align: center;
+font-size: 26px;
+margin-bottom: 25px;
+}
+ 
+.review-summary {
+background: #e7eee5;
+padding: 25px;
+border-radius: 18px;
+text-align: center;
+margin-bottom: 30px;
+}
+ 
+.review-stars {
+color: #b68b43;
+font-size: 28px;
+letter-spacing: 4px;
+margin-bottom: 10px;
+}
+ 
+.review-form {
+background: #fffdf8;
+border: 1px solid var(--cream);
+border-radius: 18px;
+padding: 30px;
+margin-bottom: 35px;
+}
+.review-form h3 {
+margin-bottom: 20px;
+color: var(--winered);
+}
+ 
+.review-form label {
+display: block;
+margin: 15px 0 8px;
+font-weight: bold;
+}
+ 
+.review-form input,
+.review-form select,
+.review-form textarea {
+width: 100%;
+padding: 12px;
+border: 1px solid #e7cfcf;
+border-radius: 10px;
+background: white;
+font-size: 15px;
+font-family: inherit;
+}
+ 
+.review-form textarea {
+height: 120px;
+resize: vertical;
+}
+#review-submit {
+display: block;
+width: 100%;
+padding: 15px;
+margin-top: 25px;
+background: var(--winered);
+color: white;
+border: 0;
+border-radius: 30px;
+font-size: 16px;
+font-weight: bold;
+cursor: pointer;
+transition: transform .3s;
+}
+ 
+#review-submit:hover {
+transform: translateY(-2px);
+}
+ 
+#review-submit:disabled {
+opacity: .6;
+cursor: wait;
+}
+ 
+#review-message {
+margin-top: 12px;
+min-height: 1.5em;
+}
+ 
+.review-list {
+margin-top: 35px;
+}
+ 
+.review-list h3 {
+border-bottom: 2px solid var(--mintgreen);
+padding-bottom: 12px;
+margin-bottom: 20px;
+}
+
+ 
+.review-item .stars {
+color: #b68b43;
+margin: 8px 0;
+}
+ 
+.review-item small {
+display: block;
+color: #777;
+margin-top: 10px;
+}
+
+
+/*おやさいのみわけ*/
+.common-section {
+  margin-top: 28px;
+  padding: 30px;
+  border-radius: 15px;
+  background: #e5f5eb;
+ 
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 25px;
+}
+/* 見出しを一番上に */
+.common-heading {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+ 
+.common-heading h2 {
+  color: var(--green);
+  font-size: 22px;
+  line-height: 1.8;
+}
+ 
+.common-light {
+  display: block;
+  font-size: 36px;
+}
+ 
+/* 丸いアイコンを横4列 */
+.common-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+.common-circle {
+  aspect-ratio: 1;
+  background: #fffdfa;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 10px;
+}
+ 
+.common-icon {
+  font-size: 31px;
+}
+ 
+.common-circle p {
+  font-size: 12px;
+  font-weight: bold;
+  margin-top: 8px;
+  line-height: 1.5;
+}
+/*おやさいがいど*/
+.guide-section {
+  max-width: 1150px;
+  margin: 50px auto;
+  padding: 0 25px;
+}
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 15px;
+  border-bottom: 1px solid #5d2533;
+  padding-bottom: 15px;
+  margin-bottom: 25px;
+}
+ 
+.section-heading h2 {
+  color: #5d2533;
+  font-size: 26px;
+  margin: 0;
+}
+ 
+.section-heading p {
+  color: #5d2533;
+  font-size: 12px;
+  margin: 0;
+}
+ 
+/* 野菜カード一覧 */
+.vegetable-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+/* カード */
+.vegetable-card {
+  min-width: 0;
+  background: #ffffff;
+  border: 1px solid #e5deda;
+  border-radius: 15px;
+  padding: 20px;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+ 
+/* 野菜の画像 */
+.vegetable-image {
+  width: 100%;
+  height: 190px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.vegetable-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+ 
+/* 見分け方 */
+.vegetable-tips {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.vegetable-tips li {
+  position: relative;
+  padding-left: 25px;
+  margin-bottom: 10px;
+  font-size: 13px;
+  line-height: 1.8;
+}
+ 
+.vegetable-tips li::before {
+  content: "✔";
+  position: absolute;
+  left: 0;
+  color: #5d2533;
+  font-weight: bold;
+}
+
+/* ===== 野菜の検索 ===== */
+
+/* .header-tools .search-box {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+
+.header-tools #search-input {
+  width: 180px;
+  padding: 7px 34px 7px 14px; /* 文字が🔍に重ならないように 
+  border: 1px solid #cfd6c4;
+  border-radius: 20px;
+  background: #fff;
+  outline: none;
+  font-size: 0.9rem;
+}
+
+.header-tools #search-input:focus {
+  border-color: var(--green);
+}
+
+/* 🔍ボタン 
+.header-tools #search-btn {
+  position: absolute;
+  right: 8px; 
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  top: 3.5px;
+} */
+
+.vegetable-search {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 20px;
+}
+ 
+.vegetable-search #vegetable-search {
+  width: 250px;
+  padding: 10px 34px 10px 14px; /* 文字が🔍に重ならないように */
+  border: 1px solid #cfd6c4;
+  border-radius: 20px;
+  background: #fff;
+  outline: none;
+  font-size: 0.9rem;
+  
+}
+.vegetable-search input:focus {
+  border-color: var(--green);
+}
+.vegetable-search #search-btn {
+  position: absolute;
+  right: 12px;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  top: 53%;
+  transform: translateY(-50%);
+}
+
+
+#search-empty {
+  text-align: center;
+  color: #777;
+  padding: 30px 0;
+  font-size: 14px;
+}
+
+@media (max-width: 500px) {
+   /*共通ポイント一列*/
+   .common-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    justify-items: center;
+  }
+  .common-circle {
+    width: 230px;
+    height: 230px;
+    border-radius: 50%;
+ 
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+ 
+    box-sizing: border-box;
+    flex-shrink: 0;
+  }
+ 
+  .common-icon {
+    font-size: 45px;
+  }
+ 
+  .common-circle p {
+    font-size: 18px;
+    text-align: center;
+  }
+
+   /*野菜ガイド一列*/
+  .vegetable-grid {
+    grid-template-columns: 1fr;
+  }
+   .vegetable-image {
+    height: 170px;
+  }
+ 
+  .vegetable-image img {
+    height: 165px;
+  }
+ 
+  .speech-bubble {
+    width: 100px;
+    height: 100px;
+    font-size: 12px;
+  }
+ 
+  .vegetable-tips li {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 500px) {
+   .slide-card {
+       grid-template-columns: 1fr;
+   }
+   .slide-image {
+       height: 160px;
+   }
+   .slide-info {
+       padding: 15px;
+   }
+   .slider-arrow {
+       top: 80px;
+   }
+   .slider-arrow.prev {
+      left: 10px; 
+   }
+   .slider-arrow.next { 
+      right: 10px; 
+   }
+   /*^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^tuika^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^*/
+   .recipe-grid {
+        grid-template-columns: 1fr;
+    }
+    /*--------------------------------------------------------------------*/
+}
+
+/* =================================
+   材料4つ以内レシピページ
+================================= */
+
+.menu-hero {
+  text-align: center;
+  min-height: 540px;
+  padding: 20px 20px 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.benefits {
+  background: #fcf8ef;
+}
+
+.benefit-list {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.recipe-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.recipe-card img {
+  width: 100%;
+  aspect-ratio: 1.48;
+  object-fit: cover;
+  display: block;
+}
+
+.closing {
+  background: #e0e9df;
+  border-radius: 28px;
+  max-width: 890px;
+  margin: 20px auto 65px;
+  padding: 20px;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+
+  .benefit-list {
+    gap: 35px;
+  }
+
+  .hero-photo {
+    width: 100%;
+    height: auto;
+  }
+}
+
+ 
+/* ==========================================
+  style.css 【後半】
+  ========================================== */
+/* Latest Recipes */
+.section-title {
+ font-family: "Yu Mincho";
+ font-size: 1.3rem;
+ text-align: center;
+ color: #5d2533;
+ margin-bottom: 18px;
+ font-weight: bold;
+}
+.latest-recipes-grid {
+ display: grid;
+ grid-template-columns: repeat(3, minmax(0, 1fr));/*3列繰り返す、スペースを均等に3等分*/
+ gap: 20px;
+ width: 100%;
+}
+.latest-recipes-grid > a {
+ display: flex;
+ flex-direction: column;
+ height: 100%;
+}
+.latest-recipes-grid .recipe-card {
+ display: flex;
+ flex-direction: column;
+ min-width: 0;
+ flex-grow: 1; /* 親の<a>タグいっぱいに広げる */
+ background-color: #fff; /* カード全体の背景色を白に統一 */
+ border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.latest-recipes-grid .recipe-card-img {
+ position: relative;
+ width: 100%;
+ aspect-ratio: 4 / 3;
+ height: auto;
+ overflow: hidden;
+ flex-shrink: 0;
+}
+.latest-recipes-grid .recipe-card-img img {
+ display: block;
+ width: 100%;
+ height: 100%;
+ object-fit: cover;
+ object-position: center;
+}
+.latest-recipes-grid .recipe-card-body {
+ padding: 12px;
+ background-color: #fff;
+ display: flex;
+ flex-direction: column;
+ flex-grow: 1;
+}
+.latest-recipes-grid .recipe-card-body p {
+  font-family: "Yu Gothic", "Meiryo", sans-serif;
+  font-size: 0.9rem;   /* 約12.8px */
+  color: #555;         /* 少し落ち着いたグレーにするとタイトルが引き立ちます */
+  line-height: 1.7;    /* 行間を少し広げて読みやすく */
+  margin-top: 4px;     /* 上のタイトル（<h3>）との隙間 */
+}
+
+
+.recipe-badge {
+ position: absolute;
+ bottom: 8px;
+ left: 8px;
+ background-color: var(--sage);
+ color: #2d5a43;
+ font-family: "Yu Gothic";
+ font-size: 0.7rem;
+ font-weight: 450;
+ padding: 3px 8px;
+ border-radius: 10px;
+}
+.filter-sidebar {
+ width: 100%;
+ min-width: 0;
+ margin-top: 40px;
+ padding: 25px;
+ background-color: #fcfbf9;
+ border-radius: 12px;
+}
+.tips-list {
+ display: grid;
+ grid-template-columns: repeat(2, minmax(0, 1fr));
+ gap: 20px;
+}
+.tip-card {
+ display: flex;
+ flex-direction: column;
+ gap: 12px;
+ padding: 18px;
+ background-color: #fff;
+ border: 1px solid #f0e9dc;
+ border-radius: 10px;
+}
+.tip-tag {
+ display: inline-block;
+ background-color: #5d2533;
+ color: #fff7d2;
+ font-family: "Yu Gothic", "Meiryo", sans-serif;
+ font-size: 0.65rem;
+ font-weight: 450;
+ padding: 2px 6px;
+ border-radius: 4px;
+ margin-bottom: 4px;
+ width: fit-content;
+}
+.tip-card h3 {
+ font-size: 1.1rem;
+ color: #2d5a43;
+ margin-bottom: 6px;
+}
+.tip-card p {
+ width: 100%;
+ line-height: 1.6;
+}
+/* レシピ一覧（Dietページ用） */
+.recipe-container {
+ display: block;
+ width: 100%;
+ max-width: 900px;
+ margin: 0 auto;
+ padding: 20px;
+}
+.recipe-item-block {
+ width: 100%;
+ margin-bottom: 50px;
+ padding: 24px;
+ background-color: #fff;
+ border: 1px solid #f0e9dc;
+ border-radius: 14px;
+ box-shadow: 0 4px 14px rgba(72, 81, 56, 0.06);
+ overflow-wrap: anywhere;
+}
+.recipe-title-text {
+ font-size: 1.5rem;
+ line-height: 1.5;
+ color: #2d5a43;
+ margin-bottom: 5px;
+}
+.recipe-subtitle-text {
+ color: #666;
+ font-size: 0.95rem;
+ font-style: italic;
+ margin-bottom: 15px;
+}
+.recipe-image-container {
+ width: 100%;
+ max-width: 600px;
+ margin: 15px auto;
+ overflow: hidden;
+ border-radius: 12px;
+ display: flex;
+ justify-content: center;
+}
+.recipe-image-container img {
+ display: block;
+ width: 100%;
+ height: auto;
+ max-height: 360px;
+ object-fit: cover;
+ border-radius: 12px;
+}
+.recipe-section {
+ margin-bottom: 25px;
+}
+.recipe-section h3 {
+ font-size: 1rem;
+ border-left: 4px solid #88c9b3;
+ padding-left: 10px;
+ margin: 20px 0 12px;
+ color: #2d5a43;
+ line-height: 1.5;
+}
+/* 材料リスト */
+.ingredient-list {
+ list-style: none;
+ padding: 0;
+ margin: 0;
+}
+.ingredient-list li {
+ display: flex;
+ align-items: flex-start;
+ justify-content: space-between;
+ gap: 12px;
+ padding: 10px 4px;
+ border-bottom: 1px dashed #e6e6e0;
+ font-size: 0.95rem;
+ line-height: 1.6;
+}
+.ing-name {
+ min-width: 0;
+ flex: 1;
+ color: #333;
+ overflow-wrap: anywhere;
+}
+.ing-amount {
+ flex-shrink: 0;
+ color: #555;
+ font-weight: bold;
+ text-align: right;
+}
+/* 作り方リスト */
+.step-list {
+ list-style: decimal;
+ padding-left: 25px;
+ margin: 0;
+}
+.step-list li {
+ margin-bottom: 12px;
+ padding-left: 4px;
+ line-height: 1.8;
+ font-size: 0.95rem;
+ color: #444;
+}
+.step-list li::marker {
+ color: #2d5a43;
+ font-weight: bold;
+}
+/* ダイエットページ：コツのセクション */
+.diet-section-title {
+ width: 100%;
+ max-width: 1000px;
+ margin: 40px auto 25px;
+ padding: 0 10px;
+ text-align: center;
+ font-size: 1.5rem;
+ line-height: 1.5;
+ color: #2d5a43;
+ font-weight: bold;
+}
+.diet-tips-section {
+ width: 100%;
+ padding: 30px 20px 45px;
+ background-color: #fcfbf9;
+}
+.diet-tips-grid {
+ display: grid;
+ grid-template-columns: repeat(2, minmax(0, 1fr));
+ gap: 20px;
+ width: 100%;
+ max-width: 1000px;
+ margin: 0 auto;
+}
+.diet-tip-card {
+ min-width: 0;
+ padding: 24px 20px;
+ background-color: #fff;
+ border: 1px solid #f0e9dc;
+ border-radius: 12px;
+ box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+}
+.diet-tip-icon {
+ width: 90px;
+ height: 90px;
+ margin: 0 auto 14px;
+}
+.diet-tip-icon img {
+ width: 100%;
+ height: 100%;
+ object-fit: contain;
+ border-radius: 10px;
+}
+.diet-tip-card h3 {
+ font-size: 1.05rem;
+ color: #5d2533;
+ margin-bottom: 12px;
+ font-weight: bold;
+}
+.diet-tip-card p {
+ font-size: 0.9rem;
+ color: #555;
+ line-height: 1.8;
+ margin-bottom: 10px;
+}
+/* 調理・食べ方のコツ */
+.recommend-section {
+ width: 100%;
+ padding: 25px 20px 60px;
+ background-color: #fff;
+}
+.recommend-grid {
+ display: grid;
+ grid-template-columns: repeat(2, minmax(0, 1fr));
+ gap: 20px;
+ width: 100%;
+ max-width: 1000px;
+ margin: 0 auto;
+}
+.recommend-card {
+ min-width: 0;
+ padding: 20px;
+ background-color: #fdfaf6;
+ border: 1px solid #f3ebe1;
+ border-radius: 12px;
+}
+.recommend-img-wrapper {
+ width: 100%;
+ height: 200px;
+ margin: 0 auto 18px;
+ overflow: hidden;
+ border-radius: 10px;
+ background-color: #f3f0e7;
+}
+.recommend-img-wrapper img {
+ width: 100%;
+ height: 100%;
+ object-fit: cover;
+ border-radius: 10px;
+}
+.recommend-card h3 {
+ font-size: 1.1rem;
+ color: #c97a55;
+ margin-bottom: 12px;
+ font-weight: bold;
+}
+.recommend-card p {
+ font-size: 0.9rem;
+ color: #555;
+ line-height: 1.8;
+}
+
+/* レスポンシブ対応 */
+@media (max-width: 600px) {
+  .cat-grid, .recipe-grid, .latest-recipes-grid, .diet-tips-grid, .recommend-grid, .tips-list {
+    grid-template-columns: 1fr;
+  }
+
+  .cat-grid {
+    padding: 0 12px;
+  }
+}
+
+/* =================================
+   全ページ共通ヘッダー
+================================= */
+
+.veg-site-header {
+    width: 100%;
+    background: #fffefa;
+    border-bottom: 1px solid #e8e7dc;
+}
+
+.veg-header-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+        "brand tools"
+        "nav nav";
+    align-items: center;
+    gap: 12px 24px;
+    padding: 14px 32px;
+}
+
+.veg-brand {
+    grid-area: brand;
+    justify-self: start;
+    white-space: nowrap;
+}
+
+.veg-header-tools {
+    grid-area: tools;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 14px;
+    min-width: 0;
+}
+
+.veg-header-inner nav {
+    grid-area: nav;
+    width: 100%;
+}
+
+.veg-nav-list {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 22px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* 検索欄 */
+.veg-header-tools .search-box {
+    width: 250px;
+    max-width: 100%;
+    flex-shrink: 1;
+}
+
+/* ログイン */
+.veg-header-tools #auth-status {
+    flex-shrink: 0;
+}
+
+/* 画面が狭い場合 */
+@media (max-width: 600px) {
+    .veg-header-inner {
+        padding: 12px 16px;
+        gap: 12px;
+    }
+
+    .veg-header-tools .search-box {
+        width: 160px;
+    }
+
+    .veg-nav-list {
+        gap: 8px 14px;
+    }
+}
+
+@media (max-width: 400px) {
+    .veg-header-inner {
+        padding: 10px;
+    }
+
+    .veg-header-tools .search-box {
+        width: 125px;
+    }
+
+    .veg-header-tools .search-box input {
+        min-width: 0;
+    }
+}
