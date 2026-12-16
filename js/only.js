@@ -1,0 +1,817 @@
+document.addEventListener("DOMContentLoaded", () => {
+    // メニューバー（要素が存在する場合のみ実行）
+    const menuButton = document.getElementById("hamburger-btn");
+    const menu = document.getElementById("slide-menu");
+    const overlay = document.getElementById("menu-overlay");
+
+    if (menuButton && menu && overlay) {
+        function closeMenu() {
+            menu.classList.remove("open");
+            overlay.classList.remove("show");
+            menuButton.setAttribute("aria-expanded", "false");
+        }
+
+        menuButton.addEventListener("click", () => {
+            const isOpen = menu.classList.toggle("open");
+            overlay.classList.toggle("show", isOpen);
+            menuButton.setAttribute("aria-expanded", isOpen);
+        });
+
+        overlay.addEventListener("click", closeMenu);
+    }
+   // カテゴリーごとのレシピ
+   const recipes ={
+       seasoned: [
+           {
+               id: "味付き食品",
+               title: "豚キャベ",
+               image:"images/豚キャベ.jpg",
+               description: "味付け肉で作れる",
+               ingredients: [
+                   "味付き豚肉：１００ｇ",
+                   "カットキャベツ：１００ｇ"
+               ],
+               steps: [
+                   "耐熱容器にキャベツを入れる。",
+                   "味付き豚肉を上にのせる。",
+                   "ふんわりラップして６００Ｗで４～５分加熱する。",
+                   "肉に火が通ったら完成！"
+               ]
+           },
+           {
+               id:"味付き食品",
+               title:"焼肉丼",
+               image:"images/焼肉丼.jpg",
+               description:"味付き肉で作れる",
+               ingredients: [
+                   "味付き焼肉 : １００ｇ",
+                   "ご飯:１杯"
+               ],
+               steps: [
+                   "味付き焼肉を表示通りに加熱する。",
+                   "ご飯にのせたら完成！"
+               ]
+           },
+           {
+               id:"味付き食品",
+               title:"つくね親子丼風",
+               image:"images/つくね親子丼風.jpg",
+               description:"味付けつくねで作れる",
+               ingredients: [
+                   "味付きつくね : ３～４個",
+                   "ご飯:１杯",
+                   "卵:１個",
+                   "めんつゆ:小さじ２"
+               ],
+               steps: [
+                   "つくねを表示通りに温める。",
+                   "耐熱容器に卵とめんつゆを入れて混ぜる。",
+                   "６００Ｗで１分加熱して混ぜる。",
+                   "つくねをご飯にのせ、卵をかけたら完成！"
+               ]
+           },
+           {
+               id:"味付き食品",
+               title:"サラダチキン親子丼風",
+               image:"images/サラダチキン親子丼風.jpg",
+               description:"サラダチキンで作れる",
+               ingredients: [
+                   "サラダチキン:１個",
+                   "ご飯:１杯",
+                   "卵:１個",
+                   "めんつゆ:大さじ１"
+               ],
+               steps: [
+                   "サラダチキンを食べやすくちぎる。",
+                   "耐熱容器に卵、めんつゆ、水大さじ１を入れて混ぜる。",
+                   "６００Ｗで１分加熱して混ぜる",
+                   "ご飯にサラダチキンと卵をのせたら完成！"
+               ]
+           },
+           {
+               id:"味付け食品",
+               title:"チキンサンド",
+               image:"images/チキンサンド.jpg",
+               description:"サラダチキンで作る",
+               ingredients: [
+                   "サラダチキン:１個",
+                   "食パン:２枚",
+                   "マヨネーズ:大さじ１"
+               ],
+               steps: [
+                   "サラダチキンを食べやすくちぎる。",
+                   "食パンにマヨネーズを塗る。",
+                   "サラダチキンをのせる。",
+                   "もう１枚の食パンではさんだら完成！"
+               ]
+           },
+           {
+               id:"味付き食品",
+               title:"チキンパスタ",
+               image:"images/チキンパスタ.jpg",
+               description:"サラダチキンで作る",
+               ingredients: [
+                   "サラダチキン:１個",
+                   "パスタ:１００ｇ",
+                   "めんつゆ:大さじ１",
+                   "バター:１０ｇ"
+               ],
+               steps: [
+                   "パスタを耐熱容器で表示時間通りに加熱する。",
+                   "サラダチキンを食べやすくちぎる。",
+                   "パスタにサラダチキン、めんつゆ、バターを加える。",
+                   "よく混ぜたら完成！"
+               ]
+           }
+       ],
+       canned: [
+           {
+               id: "缶詰",
+               title: "サバ缶丼",
+               image:"images/サバ缶丼.jpg",
+               description: "サバ缶で作れる",
+               ingredients: [
+                   "ご飯:１杯",
+                   "サバ缶:1/2～1缶",
+                   "しょうゆ：小さじ1",
+                   "ねぎ:少々"
+               ],
+               steps: [
+                   "サバ缶の汁を軽く切る。",
+                   "ご飯にサバをのせる。",
+                   "ねぎをのせたら完成！"
+               ]
+           },
+           {
+               id: "缶詰",
+               title: "サバ味噌丼",
+               image:"images/サバ味噌丼.jpg",
+               description: "サバ缶で作れる",
+               ingredients: [
+                   "ご飯:１杯",
+                   "サバ缶：１缶",
+                   "味噌：小さじ１",
+                   "砂糖:小さじ1/2"
+               ],
+               steps: [
+                   "サバ缶のサバを耐熱容器に入れる。",
+                   "味噌と砂糖を加えて混ぜる。",
+                   "６００Ｗで１分加熱する。",
+                   "ご飯にのせたら完成！"
+               ]
+           },
+           {
+               id: "缶詰",
+               title: "ツナ卵丼",
+               image:"images/ツナ卵丼.jpg",
+               description: "ツナ缶で作れる",
+               ingredients: [
+                   "ご飯:１杯",
+                   "ツナ缶：1/2缶",
+                   "卵：１個",
+                   "めんつゆ:大さじ１"
+               ],
+               steps: [
+                   "耐熱容器にツナ、卵、めんつゆを入れて混ぜる。",
+                   "６００Ｗで１分加熱する。",
+                   "一度混ぜて、さらに３０秒ほど加熱する。",
+                   "ご飯にのせたら完成！"
+               ]
+           },
+           {
+                id: "缶詰",
+               title: "コンビーフ丼",
+               image:"images/コーンビーフ丼.jpg",
+               description: "コンビーフ缶で作れる",
+               ingredients: [
+                   "ご飯:１杯",
+                   "コンビーフ：1/2缶",
+                   "卵：１個",
+                   "しょうゆ:小さじ１"
+               ],
+               steps: [
+                   "コンビーフを耐熱容器に入れる。",
+                   "卵を加えて混ぜる。",
+                   "６００Ｗで１分加熱する。",
+                   "しょうゆを加えて混ぜ、ご飯にのせたら完成！"
+               ]
+           },
+           {
+                id: "缶詰",
+               title: "卵とじ牛丼",
+               image:"images/卵とじ牛丼.jpg",
+               description: "牛丼の具で作れる",
+               ingredients: [
+                   "ご飯:１杯",
+                   "牛丼の具：１袋",
+                   "卵：１個"
+               ],
+               steps: [
+                   "牛丼の具を表示通りに温める。",
+                   "溶き卵を加えて６００Ｗで４０秒ほど加熱する。",
+                   "ご飯にのせたら完成！"
+               ]
+           },
+           {
+                id: "缶詰",
+               title: "焼き鳥丼",
+               image:"images/焼き鳥丼.jpg",
+               description: "焼き鳥缶で作れる",
+               ingredients: [
+                   "ご飯:１杯",
+                   "焼き鳥缶：１缶",
+                   "刻みのり:少々"
+               ],
+               steps: [
+                   "焼き鳥缶を温める。",
+                   "ご飯にのせる。",
+                   "刻みのりをかけたら完成！"
+               ]
+           },
+           {
+                id: "缶詰",
+               title: "焼き鳥親子丼風",
+               image:"images/焼き鳥親子丼風.jpg",
+               description: "焼き鳥缶で作れる",
+               ingredients: [
+                   "ご飯:１杯",
+                   "焼き鳥缶:１缶",
+                   "卵：１個",
+                   "めんつゆ:小さじ１"
+               ],
+               steps: [
+                   "焼き鳥缶を耐熱容器に入れる。",
+                   "溶き卵とめんつゆを加える。",
+                   "６００Ｗで１分加熱する。",
+                   "一度混ぜ、さらに３０秒ほど加熱する。",
+                   "ご飯にのせたら完成！"
+               ]
+           }
+       ],
+       frozen: [
+           {
+               id: "冷凍食品",
+               title: "餃子スープ",
+               image:"images/餃子スープ.jpg",
+               description: "冷凍餃子で作れる",
+               ingredients: [
+                   "冷凍餃子：４～５個",
+                   "カット野菜：１００ｇ",
+                   "水:２５０㎖",
+                   "鶏がらスープの素:小さじ１"
+               ],
+               steps: [
+                   "耐熱容器に水、カット野菜、鶏がらスープの素を入れる。",
+                   "冷凍餃子を乗せる。",
+                   "ふんわりラップして６００Ｗで５～６分加熱する。",
+                   "餃子に火が通ったら完成！"
+               ]
+           },
+           {
+                id: "冷凍食品",
+               title: "チーズ餃子",
+               image:"images/チーズ餃子.jpg",
+               description: "冷凍疑餃子で作れる",
+               ingredients: [
+                   "冷凍餃子:５個",
+                   "ピザ用チーズ：３０ｇ",
+                   "しょうゆ：少々"
+               ],
+               steps: [
+                   "冷凍餃子を表示通りにレンジで温める。",
+                   "チーズをのせる。",
+                   "さらに３０～４０秒加熱したらチーズを溶かす。",
+                   "しょうゆをかけたら完成！"
+               ]
+           },
+           {
+               id: "冷凍食品",
+               title: "冷凍唐揚げの即席親子丼",
+               image:"images/即席親子丼.jpg",
+               description: "冷凍唐揚げで作れる",
+               ingredients: [
+                   "冷凍唐揚げ：３～４個",
+                   "ご飯：１杯",
+                   "卵:１個",
+                   "めんつゆ:大さじ１",
+                   "水:大さじ２"
+               ],
+               steps: [
+                   "冷凍唐揚げを表示通りにレンジで温める。",
+                   "耐熱容器にめんつゆ、水、溶き卵を入れる。",
+                   "６００Ｗで１分加熱し、一度混ぜる。",
+                   "唐揚げを加えて、さらに３０秒ほど加熱する。",
+                   "ご飯にのせたら完成！"
+               ]
+           },
+           {
+               id: "冷凍食品",
+               title: "カレー唐揚げ丼",
+               image:"images/カレーからあげ丼.jpg",
+               description: "冷凍唐揚げで作れる",
+               ingredients: [
+                   "ご飯:１杯",
+                   "冷凍唐揚げ：４個",
+                   "カレー粉:小さじ1/2",
+                   "マヨネーズ:小さじ１"
+               ],
+               steps: [
+                   "冷凍唐揚げを表示通りに温める。",
+                   "カレー粉を唐揚げにまぶす。",
+                   "ご飯にのせ、マヨネーズをかけたら完成！"
+               ]
+           },
+           {
+                id: "冷凍食品",
+               title: "なんちゃってチキン南蛮",
+               image:"images/チキン南蛮.jpg",
+               description: "冷凍唐揚げで作れる",
+               ingredients: [
+                   "冷凍唐揚げ:４個",
+                   "タルタルソース:大さじ２",
+                   "ポン酢：小さじ１"
+               ],
+               steps: [
+                   "冷凍唐揚げを表示通りに温める。",
+                   "ポン酢を唐揚げにかける。",
+                   "タルタルソースをかけたら完成！"
+               ]
+           },  
+           {
+                id: "冷凍食品",
+               title: "焼きおにぎり茶漬け",
+               image:"images/焼きおにぎり茶漬け.jpg",
+               description: "冷凍焼きおにぎりで作れる",
+               ingredients: [
+                   "冷凍焼きおにぎり:１個",
+                   "お茶：１５０㎖",
+                   "だしの素：少々"
+               ],
+               steps: [
+                   "焼きおにぎりを表示通りに温める。",
+                   "器に焼きおにぎりを入れる。",
+                   "温かいお茶とだしの素を加えたら完成！"
+               ]
+           },
+           {
+                id: "冷凍食品",
+               title: "焼きおにぎりチーズ",
+               image:"images/焼きおにぎりチーズ.jpg",
+               description: "冷凍焼きおにぎりで作れる",
+               ingredients: [
+                   "冷凍焼きおにぎり:１個",
+                   "スライスチーズ：１枚"
+               ],
+               steps: [
+                   "焼きおにぎりを表示通りに温める。",
+                   "チーズをのせる。",
+                   "さらに３０秒ほど加熱してチーズをとかしたら完成！"
+               ]
+           },
+           {
+                id: "冷凍食品",
+               title: "釜玉うどん",
+               image:"images/釜たまうどん.jpg",
+               description: "冷凍うどんで作れる",
+               ingredients: [
+                   "冷凍うどん:１玉",
+                   "卵：１個",
+                   "めんつゆ:大さじ１"
+               ],
+               steps: [
+                   "冷凍うどんを表示通りにレンジで加熱する。",
+                   "熱いうちに卵とめんつゆを加える。",
+                   "よく混ぜたら完成！"
+               ]
+           },
+           {
+                id: "冷凍食品",
+               title: "レンジ肉うどん",
+               image:"images/レンジ肉うどん.jpg",
+               description: "冷凍うどんで作れる",
+               ingredients: [
+                   "冷凍うどん:１玉",
+                   "豚小間切れ肉：８０ｇ",
+                   "めんつゆ：大さじ２",
+                   "水:２００㎖"
+               ],
+               steps: [
+                   "耐熱容器に豚肉、めんつゆ、水を加える。",
+                   "６００Ｗで３分加熱する。",
+                   "冷凍うどんを加えて、さらに３分加熱する。",
+                   "豚肉に火が通ったら完成！"
+               ]
+           },
+           {
+                id: "冷凍食品",
+               title: "ほうれん草卵とじ",
+               image:"images/ほうれん草卵とじ.jpg",
+               description: "冷凍ほうれん草で作れる",
+               ingredients: [
+                   "冷凍ほうれん草:８０ｇ",
+                   "卵:１個",
+                   "めんつゆ:大さじ１",
+                   "水:大さじ１"
+               ],
+               steps: [
+                   "耐熱容器にほうれん草、めんつゆ、水を入れる。",
+                   "６００Ｗで１分３０秒ほど加熱する。",
+                   "溶き卵を加えて混ぜる。",
+                   "さらに４０秒～１分加熱したら完成！"
+               ]
+           },
+           {
+                id: "冷凍食品",
+               title: "ふわたまチャーハン",
+               image:"images/ふわたまチャーハン.jpg",
+               description: "冷凍チャーハンで作れる",
+               ingredients: [
+                   "冷凍チャーハン:１袋",
+                   "卵：１個"
+               ],
+               steps: [
+                   "冷凍チャーハンを表示通りに温める。",
+                   "溶き卵を別の耐熱容器に入れる。",
+                   "６００Ｗで４０秒加熱して混ぜる。",
+                   "さらに２０～３０秒加熱する。",
+                   "チャーハンに卵をのせたら完成！"
+               ]
+           },
+           {
+                id: "冷凍食品",
+               title: "ツナブロッコリー",
+               image:"images/ツナブロッコリー.jpg",
+               description: "冷凍ブロッコリーで作れる",
+               ingredients: [
+                   "冷凍ブロッコリー:１００ｇ",
+                   "ツナ缶：1/2缶",
+                   "マヨネーズ：大さじ１"
+               ],
+               steps: [
+                   "冷凍ブロッコリーを表示通りに温める。",
+                   "ツナとマヨネーズを加える。",
+                   "よく混ぜたら完成！"
+               ]
+           },
+           {
+                id: "冷凍食品",
+               title: "チーズポテト",
+               image:"images/チーズポテト.jpg",
+               description: "冷凍ポテトで作れる",
+               ingredients: [
+                   "冷凍フライドポテト:１００ｇ",
+                   "ピザ用チーズ:３０ｇ",
+                   "塩：少々"
+               ],
+               steps: [
+                   "冷凍ポテトを表示通りに温める。",
+                   "チーズを乗せる。",
+                   "さらに３０～４０秒加熱してチーズを溶かす。",
+                   "塩を振ったら完成！"
+               ]
+           },
+           {
+                id: "冷凍食品",
+               title: "チーズハンバーグ丼",
+               image:"images/チーズハンバーグ丼.jpg",
+               description: "冷凍ハンバーグで作れる",
+               ingredients: [
+                   "ご飯:１杯",
+                   "冷凍ハンバーグ：１個",
+                   "スライスチーズ：１枚",
+                   "ケチャップ:大さじ１"
+               ],
+               steps: [
+                   "冷凍ハンバーグを表示通りに温める。",
+                   "チーズをのせて、さらに３０ほど加熱する。",
+                   "ご飯にのせる・。",
+                   "ケチャップをかけたら完成！"
+               ]
+           }
+       ],
+       vegetables: [
+           {
+               id: "カット野菜",
+               title: "野菜卵とじ",
+               image:"images/野菜卵とじ.jpg",
+               description: "カット野菜で作れる",
+               ingredients: [
+                   "カット野菜：１００ｇ",
+                   "卵：１個",
+                   "めんつゆ：大さじ１"
+               ],
+               steps: [
+                   "耐熱容器にカット野菜とめんつゆを入れる",
+                   "６００Ｗで２分加熱する。",
+                   "溶き卵を加える。",
+                   "さらに４０秒～１分加熱したら完成！"
+               ]
+           },
+           {
+                id: "カット野菜",
+               title: "豚キャベツ丼",
+               image:"images/豚キャベツ丼.jpg",
+               description: "カット野菜で作れる",
+               ingredients: [
+                   "ご飯:１杯",
+                   "カット野菜：１００ｇ",
+                   "豚小間切れ肉：１００ｇ",
+                   "焼肉のたれ：大さじ１"
+               ],
+               steps: [
+                   "耐熱容器にキャベツと豚肉を入れる。",
+                   "ふんわりラップして６００Ｗで４分加熱する。",
+                   "焼肉のたれを加えて混ぜる。",
+                   "ご飯にのせたら完成！"
+               ]  
+           },
+           {
+                id: "カット野菜",
+               title: "中華野菜スープ",
+               image:"images/中華野菜スープ.jpg",
+               description: "カット野菜で作れる",
+               ingredients: [
+                   "カット野菜：１００ｇ",
+                   "水：２５０㎖",
+                   "鶏がらスープの素：小さじ１"
+               ],
+               steps: [
+                   "耐熱容器にすべての材料を入れる。",
+                   "ふんわりラップして６００Ｗで４分加熱する。",
+                   "よく混ぜたら完成！"
+               ]  
+           },
+           {
+                id: "カット野菜",
+               title: "焼肉丼",
+               image:"images/焼肉丼.jpg",
+               description: "カット野菜で作れる",
+               ingredients: [
+                   "ご飯:１杯",
+                   "カット野菜：１００ｇ",
+                   "豚小間切れ肉：１００ｇ",
+                   "焼肉のたれ：大さじ２"
+               ],
+               steps: [
+                   "耐熱容器にカット野菜と豚肉を入れる。",
+                   "ふんわりラップして６００Ｗで４分加熱する。",
+                   "焼肉のたれを加えて混ぜる。",
+                   "ご飯にのせたら完成！"
+               ]  
+           },
+           {
+                id: "カット野菜",
+               title: "簡単ポトフ",
+               image:"images/簡単ポトフ.jpg",
+               description: "カット野菜で作れる",
+               ingredients: [
+                   "カット野菜：１００ｇ",
+                   "ウインナー：３本",
+                   "水:２５０㎖",
+                   "コンソメ：小さじ１"
+               ],
+               steps: [
+                   "耐熱容器にカット野菜、ウインナー、水、コンソメを入れる。",
+                   "ふんわりラップして６００Ｗで６分加熱する。",
+                   "野菜が柔らかくなったら完成！"
+               ]  
+           },
+           {
+                id: "カット野菜",
+               title: "ロコモコ丼風",
+               image:"images/簡単ロコモコ丼.jpg",
+               description: "カット野菜で作れる",
+               ingredients: [
+                   "ご飯:１杯",
+                   "冷凍ハンバーグ：１個",
+                   "カットサラダ:適量",
+                   "卵：１個",
+                   "ケチャップ:大さじ１"
+               ],
+               steps: [
+                   "冷凍ハンバーグを表示通りに温める。",
+                   "卵を耐熱容器に割り入れ、黄身に穴をあける。",
+                   "６００Ｗで４０～５０秒加熱する。",
+                   "ご飯にカットサラダ、ハンバーグ、卵をのせる。",
+                   "ケチャップをかけたら完成！"
+               ]  
+           },
+           {
+                id: "カット野菜",
+               title: "ツナ野菜丼",
+               image:"images/ツナ野菜丼.jpg",
+               description: "カット野菜で作れる",
+               ingredients: [
+                   "ご飯:１杯",
+                   "カット野菜：１００ｇ",
+                   "ツナ缶：1/2缶",
+                   "マヨネーズ：大さじ１"
+               ],
+               steps: [
+                   "カット野菜を耐熱容器に入れて６００Ｗで２分加熱する。",
+                   "ツナとマヨネーズを加えて混ぜる。",
+                   "ご飯にのせたら完成！"
+               ]  
+           },
+           {
+                id: "カット野菜",
+               title: "ツナ野菜サラダ",
+               image:"images/ツナ野菜サラダ.jpg",
+               description: "カット野菜で作れる",
+               ingredients: [
+                   "カットサラダ：１袋",
+                   "ツナ缶：1/2缶",
+                   "マヨネーズ：大さじ１"
+               ],
+               steps: [
+                   "カットサラダを器に入れる。",
+                   "ツナとマヨネーズを加える。",
+                   "よく混ぜたら完成！"
+               ]  
+           },
+           {
+                id: "カット野菜",
+               title: "レンジ野菜炒め",
+               image:"images/レンジ野菜炒め.jpg",
+               description: "カット野菜で作れる",
+               ingredients: [
+                   "カット野菜：１５０ｇ",
+                   "豚バラ肉：８０ｇ",
+                   "焼肉のたれ：大さじ１"
+               ],
+               steps: [
+                   "耐熱容器にカット野菜と豚肉を入れる。",
+                   "ふんわりラップして６００Ｗで４分加熱する。",
+                   "焼肉のたれを加えて混ぜる。",
+                   "さらに３０秒ほど加熱したら完成！"
+               ]  
+           },
+           {
+                id: "カット野菜",
+               title: "レンジ野菜丼",
+               image:"images/レンジ野菜丼.jpg",
+               description: "カット野菜で作れる",
+               ingredients: [
+                   "ご飯:１杯",
+                   "カット野菜：１００ｇ",
+                   "卵：１個",
+                   "めんつゆ：大さじ１"
+               ],
+               steps: [
+                   "耐熱容器にカット野菜とめんつゆを入れる。",
+                   "６００Ｗで２分加熱する。",
+                   "溶き卵を加えてさらに１分加熱する。",
+                   "ご飯にのせたら完成！"
+               ]  
+           },
+           {
+                id: "カット野菜",
+               title: "レンジ野菜カレー",
+               image:"images/レンジ野菜カレー.jpg",
+               description: "カット野菜で作れる",
+               ingredients: [
+                   "ご飯:１杯",
+                   "カット野菜：１５０ｇ",
+                   "豚小間切れ肉：８０ｇ",
+                   "カレールウ:１～２欠け",
+                   "水:１５０㎖"
+               ],
+               steps: [
+                   "耐熱容器にカット野菜、豚肉、水を入れる。",
+                   "ふんわりラップして６００Ｗで６分加熱する。",
+                   "一度混ぜ、さらに２分加熱する。",
+                   "カレールウを加えて溶かす。",
+                   "ご飯にかけたら完成！"
+               ]  
+           },
+           {
+                id: "カット野菜",
+               title: "レンジ豚野菜蒸し",
+               image:"images/レンジ豚野菜蒸し.jpg",
+               description: "カット野菜で作れる",
+               ingredients: [
+                   "カット野菜：１５０ｇ",
+                   "豚小間切れ肉：１００ｇ",
+                   "ポン酢：大さじ１～２"
+               ],
+               steps: [
+                   "耐熱容器にカット野菜を入れる。",
+                   "豚肉を広げてのせる。",
+                   "ふんわりラップして６００Ｗで４分加熱する。",
+                   "豚肉に火が通ったらポン酢をかけて完成！。"
+               ]  
+           },
+           {
+                id: "カット野菜",
+               title: "レンジ蒸し鶏",
+               image:"images/レンジ蒸し鶏.jpg",
+               description: "カット野菜で作れる",
+               ingredients: [
+                   "カット野菜：１５０ｇ",
+                   "鶏むね肉：１００ｇ",
+                   "ポン酢：大さじ１"
+               ],
+               steps: [
+                   "耐熱容器にカット野菜を入れる。",
+                   "鶏むね肉を薄めに切って上にのせる。",
+                   "酒大さじ１をかけ、ふんわりラップをする。",
+                   "６００Ｗで４～５分加熱する。",
+                   "火が通ったらポン酢をかけて完成！"
+               ]  
+           }
+       ]
+   };
+   const categoryBadges = {
+    seasoned: "味付き商品",
+    canned: "缶詰",
+    frozen: "コンビニ冷凍食品",
+    vegetables: "カット野菜"
+};
+
+const dishSection = document.getElementById("dish-section");
+const dishList = document.getElementById("dish-list");
+const recipeDetail = document.getElementById("recipe-detail");
+const backToDishes = document.getElementById("back-to-dishes");
+
+// 全カテゴリーのレシピを表示＋左上バッジ付与
+function showAllDishes() {
+    dishList.replaceChildren();
+    dishList.className = "cat-grid";
+
+    Object.keys(recipes).forEach(category => {
+        const items = recipes[category];
+        if (!items) return;
+items.forEach((recipe, index) => {
+
+    // カット野菜カテゴリーは、02番に「豚キャベ」があるため
+    // 2件目以降のリンク番号を1つ進める
+    const fileNumber =
+        category === "vegetables" && index >= 1
+            ? index + 2
+            : index + 1;
+
+    const card = createRecipeCard({
+        href: `recipe/only-${category}-${String(fileNumber).padStart(2, "0")}.html`,
+        image: recipe.image,
+        title: recipe.title,
+        description: recipe.description
+    });
+
+    if (card) {
+        // script.js のフィルター機能と連動させるための属性
+        card.dataset.category = category;
+        card.classList.add("recipe-link");
+
+        // 材料4つ以内レシピと同じ左上バッジを挿入
+        const imgBox = card.querySelector(".cat-card-img") || card;
+        const badge = document.createElement("span");
+        badge.className = "cat-badge category";
+        badge.textContent = categoryBadges[category] || category;
+        imgBox.appendChild(badge);
+    }
+
+    dishList.appendChild(card);
+});
+        
+    });
+
+    dishSection.hidden = false;
+    recipeDetail.hidden = true;
+}
+
+// フィルターボタンのクリック処理（script.js側で動かない場合の保険）
+document.querySelectorAll(".filters .filter").forEach(button => {
+    button.addEventListener("click", () => {
+        document.querySelectorAll(".filters .filter").forEach(btn => btn.classList.remove("active"));
+        button.classList.add("active");
+
+        const filterValue = button.dataset.filter;
+        document.querySelectorAll("#dish-list .cat-card").forEach(card => {
+            if (filterValue === "all" || card.dataset.category === filterValue) {
+                card.hidden = false;
+                card.style.display = "";
+            } else {
+                card.hidden = true;
+                card.style.display = "none";
+            }
+        });
+    });
+});
+
+// 料理一覧に戻る
+if (backToDishes) {
+    backToDishes.addEventListener("click", () => {
+        recipeDetail.hidden = true;
+        dishSection.hidden = false;
+        dishSection.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    });
+}
+
+// 初期表示を実行
+showAllDishes();
+
+
+});
